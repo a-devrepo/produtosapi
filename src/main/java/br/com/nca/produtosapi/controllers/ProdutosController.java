@@ -18,7 +18,7 @@ public class ProdutosController {
     @PostMapping
     public ResponseEntity<?> post(@RequestBody ProdutoRequestDTO request){
         var response = service.criar(request);
-        return ResponseEntity.ok(response);
+        return ResponseEntity.status(201).body(response);
     }
 
     @PutMapping("/{id}")
@@ -29,8 +29,8 @@ public class ProdutosController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> delete(@PathVariable Integer id){
-        var response = service.excluir(id);
-        return ResponseEntity.ok(response);
+        service.excluir(id);
+        return ResponseEntity.status(204).build();
     }
 
     @GetMapping("/{id}")
