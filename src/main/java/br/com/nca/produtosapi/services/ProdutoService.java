@@ -3,6 +3,7 @@ package br.com.nca.produtosapi.services;
 import br.com.nca.produtosapi.dtos.ProdutoRequestDTO;
 import br.com.nca.produtosapi.dtos.ProdutoResponseDTO;
 import br.com.nca.produtosapi.entities.Produto;
+import br.com.nca.produtosapi.exceptions.RecursoNaoEncontradoException;
 import br.com.nca.produtosapi.repositories.ProdutoRepository;
 import org.springframework.stereotype.Service;
 
@@ -34,7 +35,7 @@ public class ProdutoService {
     public ProdutoResponseDTO atualizar(Integer id, ProdutoRequestDTO request) {
 
         var produto = repository
-                .findById(id).orElseThrow(() -> new IllegalArgumentException("Produto não encontrado para edição"));
+                .findById(id).orElseThrow(() -> new RecursoNaoEncontradoException());
 
         produto.setNome(request.nome());
         produto.setPreco(BigDecimal.valueOf(request.preco()));
@@ -48,7 +49,7 @@ public class ProdutoService {
     public ProdutoResponseDTO excluir(Integer id) {
 
         var produto = repository
-                .findById(id).orElseThrow(() -> new IllegalArgumentException("Produto não encontrado para exclusão"));
+                .findById(id).orElseThrow(() -> new RecursoNaoEncontradoException());
 
         repository.delete(produto);
 
@@ -58,7 +59,7 @@ public class ProdutoService {
     public ProdutoResponseDTO obterPorId(Integer id) {
 
         var produto = repository
-                .findById(id).orElseThrow(() -> new IllegalArgumentException("Produto não encontrado"));
+                .findById(id).orElseThrow(() -> new RecursoNaoEncontradoException());
 
         return toResponseDTO(produto);
     }
